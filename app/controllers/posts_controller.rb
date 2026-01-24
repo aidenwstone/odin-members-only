@@ -9,11 +9,18 @@ class PostsController < ApplicationController
   end
 
   def create
+    @post = current_member.posts.build(post_params)
+
+    if @post.save
+      redirect_to action: "index"
+    else
+      render :new, status: :unprocessable_entity
+    end
   end
 
   private
 
   def post_params
-    params.expect(post: [ :title, :body, :member_id ])
+    params.expect(post: [ :title, :body ])
   end
 end
