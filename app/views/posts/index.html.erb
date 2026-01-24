@@ -1,0 +1,20 @@
+<div>
+  <h1>Super Secret Club Posting Board</h1>
+</div>
+
+<% if member_signed_in? %>
+  <%= button_to "Create new post", new_post_path, method: :get %>
+  <%= button_to "Sign out", destroy_member_session_path, method: :delete %>
+<% else %>
+  <%= button_to "Sign in", new_member_session_path %>
+<% end %>
+
+<% @posts.each do |post| %>
+  <div>
+    <h2><%= post.title %></h2>
+    <h3>  
+      Written by <%= member_signed_in? ? post.member.name : "Anonymous" %>
+    </h3>
+    <p><%= post.body%></p>
+  </div>
+<% end %>
